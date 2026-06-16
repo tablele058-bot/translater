@@ -262,7 +262,7 @@ function App() {
             </div>
             <div>
               <h1 className="text-lg font-semibold tracking-tight text-white">onlinetranslato — Universal Translator</h1>
-              <p className="text-xs text-slate-500">NLLB-200 · 160+ languages · Auto-detect</p>
+              <p className="text-xs text-slate-500">160+ languages · Auto-detect</p>
             </div>
           </div>
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900">
