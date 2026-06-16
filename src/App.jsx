@@ -397,13 +397,6 @@ function App() {
 
         {/* Footer */}
         <footer className="mt-8 pt-4 border-t border-slate-800/40 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-xs text-slate-700">
-            onlinetranslato &middot; NLLB-200 &middot;{" "}
-            <a href="https://huggingface.co/spaces/reddybhai9989/local-translation-engine"
-              target="_blank" rel="noopener noreferrer"
-              className="text-slate-600 hover:text-emerald-400 transition-colors"
-            >huggingface.co/spaces</a>
-          </p>
           <p className="text-xs text-slate-700">{LANGUAGES.length} languages</p>
         </footer>
       </div>
