@@ -314,7 +314,7 @@ function App() {
               onKeyDown={keyDown} disabled={loading}
               placeholder="Paste any text in any language — short or long paragraphs..."
               rows={8}
-              className="flex-1 w-full resize-none bg-transparent px-4 py-3 text-sm sm:text-base text-white placeholder-slate-600 outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 w-full resize-none bg-transparent px-4 py-3 text-sm sm:text-base text-white placeholder-slate-600 outline-none disabled:opacity-50 disabled:cursor-not-allowed min-h-[200px]"
             />
             <div className="flex items-center justify-between px-4 py-2.5 border-t border-slate-800 bg-slate-950/50">
               <span className="text-xs text-slate-600">{inputText.length > 0 ? `${inputText.length} chars` : ""}</span>
@@ -371,7 +371,7 @@ function App() {
                 <textarea value={outputText} readOnly
                   placeholder="Translation will appear here..."
                   rows={8}
-                  className="flex-1 w-full resize-none bg-transparent px-4 py-3 text-sm sm:text-base text-white placeholder-slate-600 outline-none cursor-default"
+                  className="flex-1 w-full resize-none bg-transparent px-4 py-3 text-sm sm:text-base text-white placeholder-slate-600 outline-none cursor-default min-h-[200px]"
                 />
               )}
             </div>
@@ -382,7 +382,7 @@ function App() {
         </div>
 
         {/* Translate */}
-        <div className="mt-5 flex justify-center">
+        <div className="mt-8 flex justify-center">
           <button onClick={translate} disabled={loading || !inputText.trim() || !clientRef.current}
             className="w-full sm:w-auto px-10 py-3 rounded-lg font-semibold text-sm text-white
               bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400
