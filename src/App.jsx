@@ -159,13 +159,7 @@ function App() {
       ]);
       let raw = res?.data?.[0];
       if (raw) {
-        raw = String(raw);
-        const autoMatch = raw.match(/\[Auto-detected: ([^\]]+)\]/);
-        if (autoMatch && sourceLanguage === "Auto-Detect") {
-          const detected = autoMatch[1].split("→")[0].trim();
-          setSourceLanguage(detected);
-        }
-        raw = raw.replace(/\n*\[Auto-detected:[^\]]*\]\s*$/, "");
+        raw = String(raw).replace(/\n*\[Auto-detected:[^\]]*\]\s*$/, "");
         if (raw.trim()) {
           setOutputText(raw);
         } else {
