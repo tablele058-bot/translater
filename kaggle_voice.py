@@ -23,17 +23,21 @@ from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 import torch
 from pydub import AudioSegment
 
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-print(f"Using device: {DEVICE}", flush=True)
+NUM_GPUS = torch.cuda.device_count()
+DEVICE_ASR = f"cuda:{min(0, NUM_GPUS-1)}" if NUM_GPUS > 0 else "cpu"
+DEVICE_MT  = f"cuda:{min(1, NUM_GPUS-1)}" if NUM_GPUS > 0 else "cpu"
+print(f"GPUs available: {NUM_GPUS}", flush=True)
+print(f"ASR (Whisper)   → {DEVICE_ASR}", flush=True)
+print(f"MT  (NLLB)      → {DEVICE_MT}", flush=True)
 
 print("Loading Faster-Whisper small...")
-asr_model = WhisperModel("small", device=DEVICE, compute_type="auto")
+asr_model = WhisperModel("small", device=DEVICE_ASR, compute_type="auto")
 
 print("Loading NLLB-200-Distilled 600M...")
 model_name = "facebook/nllb-200-distilled-600M"
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-if DEVICE == "cuda":
-    mt_model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to("cuda")
+if NUM_GPUS > 0:
+    mt_model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(DEVICE_MT)
 else:
     mt_model = AutoModelForSeq2SeqLM.from_pretrained(model_name, torch_dtype=torch.float32)
 
@@ -186,7 +190,8 @@ print(f"Loaded {len(LANG_TOKEN_IDS)} language token IDs")
 
 print("Warming models...")
 _ = asr_model.transcribe(torch.zeros(16000, dtype=torch.float32).numpy(), language="en")
-inputs = tokenizer("Hello.", return_tensors="pt").to(DEVICE)
+warmup_device = DEVICE_MT if NUM_GPUS > 0 else "cpu"
+inputs = tokenizer("Hello.", return_tensors="pt").to(warmup_device)
 first_code = next(iter(LANG_TOKEN_IDS.values()))
 _ = mt_model.generate(**inputs, forced_bos_token_id=first_code, max_length=8)
 print("Ready.")
@@ -238,7 +243,8 @@ def translate_text(text, target_nllb):
     tid = LANG_TOKEN_IDS.get(target_nllb)
     if tid is None:
         return f"[Unsupported language code: {target_nllb}]"
-    inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=512).to(DEVICE)
+    mt_device = DEVICE_MT if NUM_GPUS > 0 else "cpu"
+    inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=512).to(mt_device)
     with torch.no_grad():
         translated = mt_model.generate(
             **inputs, forced_bos_token_id=tid, max_length=512,
