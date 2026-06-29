@@ -24,18 +24,28 @@ import torch
 from pydub import AudioSegment
 
 NUM_GPUS = torch.cuda.device_count()
-DEVICE_MT = f"cuda:{min(1, NUM_GPUS-1)}" if NUM_GPUS > 1 else ("cuda:0" if NUM_GPUS == 1 else "cpu")
-print(f"GPUs available: {NUM_GPUS}", flush=True)
-print(f"ASR (Whisper)   → cuda (device_index=0)", flush=True)
-print(f"MT  (NLLB)      → {DEVICE_MT}", flush=True)
+USE_CUDA = False
+if NUM_GPUS > 0:
+    cap = torch.cuda.get_device_capability(0)
+    if cap[0] >= 7:
+        USE_CUDA = True
+        print(f"GPU 0: sm_{cap[0]}{cap[1]} — compatible", flush=True)
+    else:
+        print(f"GPU 0: sm_{cap[0]}{cap[1]} — NOT compatible (need sm_70+), falling back to CPU", flush=True)
+else:
+    print("No GPU detected, using CPU", flush=True)
+
+DEVICE_ASR = "cuda" if USE_CUDA else "cpu"
+DEVICE_MT = f"cuda:{min(1, NUM_GPUS-1)}" if USE_CUDA and NUM_GPUS > 1 else ("cuda:0" if USE_CUDA else "cpu")
+print(f"GPUs available: {NUM_GPUS} | ASR → {DEVICE_ASR} | MT → {DEVICE_MT}", flush=True)
 
 print("Loading Faster-Whisper small...")
-asr_model = WhisperModel("small", device="cuda", device_index=0, compute_type="auto")
+asr_model = WhisperModel("small", device=DEVICE_ASR, device_index=0, compute_type="auto")
 
 print("Loading NLLB-200-Distilled 600M...")
 model_name = "facebook/nllb-200-distilled-600M"
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-if NUM_GPUS > 0:
+if USE_CUDA:
     mt_model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(DEVICE_MT)
 else:
     mt_model = AutoModelForSeq2SeqLM.from_pretrained(model_name, torch_dtype=torch.float32)
