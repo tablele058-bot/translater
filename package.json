@@ -10,9 +10,16 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@gradio/client": "^2.2.2",
+    "@clerk/clerk-react": "^5.61.8",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "framer-motion": "^12.42.0",
+    "leaflet": "^1.9.4",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "react-dom": "^19.2.6",
+    "react-leaflet": "^5.0.0",
+    "three": "^0.185.0",
+    "use-sync-external-store": "^1.6.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

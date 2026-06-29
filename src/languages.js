@@ -1,0 +1,122 @@
+export const LANGUAGES = [
+  "Acehnese (Arabic)", "Acehnese (Latin)", "Afrikaans", "Akan",
+  "Albanian", "Amharic", "Arabic (Egyptian)", "Arabic (Levantine S.)",
+  "Arabic (Mesopotamian)", "Arabic (Moroccan)", "Arabic (N. Levantine)",
+  "Arabic (Najdi)", "Arabic (S. Levantine)", "Arabic (Standard)",
+  "Arabic (Tunisian)", "Armenian", "Assamese", "Asturian", "Awadhi",
+  "Aymara (Central)", "Azerbaijani (North)", "Bambara", "Banjar (Arabic)",
+  "Banjar (Latin)", "Bashkir", "Basque", "Batak Toba", "Belarusian",
+  "Bengali", "Bhojpuri", "Bodo", "Bosnian", "Buginese", "Bulgarian",
+  "Burmese", "Catalan", "Cebuano", "Central Kanuri (Arabic)",
+  "Central Kanuri (Latin)", "Chechen", "Chhattisgarhi",
+  "Chinese (Simplified)", "Chinese (Traditional)", "Chuvash", "Croatian",
+  "Czech", "Danish", "Dhivehi (Maldivian)", "Dinka (Northeastern)",
+  "Dogri", "Dutch", "English", "Esperanto", "Estonian", "Ewe",
+  "Faroese", "Finnish", "Fon", "French", "Galician", "Georgian",
+  "German", "Guarani", "Gujarati", "Haitian Creole", "Hausa", "Hebrew",
+  "Hindi", "Hungarian", "Icelandic", "Igbo", "Ilocano", "Indonesian",
+  "Irish", "Italian", "Japanese", "Javanese", "Kabyle", "Kannada",
+  "Kashmiri (Arabic)", "Kashmiri (Devanagari)", "Kazakh", "Khmer",
+  "Kinyarwanda", "Kirundi", "Konkani", "Korean", "Kurdish (Kurmanji)",
+  "Kurdish (Sorani)", "Kyrgyz", "Lao", "Latin", "Latvian", "Ligurian",
+  "Lingala", "Lithuanian", "Luba-Kasai", "Luganda", "Luxembourgish",
+  "Macedonian", "Magahi", "Maithili", "Malagasy", "Malay", "Malayalam",
+  "Maltese", "Manipuri (Meitei)", "Marathi", "Minangkabau (Arabic)",
+  "Minangkabau (Latin)", "Mongolian (Cyrillic)", "Mossi",
+  "Ndebele (South)", "Nepali", "Northern Sotho", "Norwegian (Bokmal)",
+  "Norwegian (Nynorsk)", "Nuer", "Occitan", "Odia", "Oromo",
+  "Pangasinan", "Papiamento (Aruba)", "Pashto (Southern)", "Persian",
+  "Polish", "Portuguese", "Punjabi (Gurmukhi)", "Quechua (Ayacucho)",
+  "Romanian", "Russian", "Sanskrit", "Santali", "Sardinian",
+  "Scottish Gaelic", "Serbian", "Shona", "Sicilian", "Sindhi (Arabic)",
+  "Sinhala", "Slovak", "Slovenian", "Somali", "Sotho (Southern)",
+  "Spanish", "Sundanese", "Swahili", "Swati", "Swedish",
+  "Tagalog (Filipino)", "Tajik", "Tamil", "Tamasheq (Latin)",
+  "Tamasheq (Tifinagh)", "Tatar", "Telugu", "Thai", "Tibetan",
+  "Tigrinya", "Tok Pisin", "Tsonga", "Tswana", "Turkish", "Turkmen",
+  "Twi", "Ukrainian", "Urdu", "Uzbek (Latin)", "Venetian", "Venda",
+  "Vietnamese", "Waray", "Welsh", "Wolof", "Xhosa", "Yoruba", "Zulu",
+];
+
+export const LOCALE_MAP = {
+  "Afrikaans": "af-ZA", "Albanian": "sq-AL", "Amharic": "am-ET",
+  "Arabic (Egyptian)": "ar-EG", "Arabic (Levantine S.)": "ar-JO",
+  "Arabic (Mesopotamian)": "ar-IQ", "Arabic (Moroccan)": "ar-MA",
+  "Arabic (N. Levantine)": "ar-LB", "Arabic (Najdi)": "ar-SA",
+  "Arabic (S. Levantine)": "ar-PS", "Arabic (Standard)": "ar-SA",
+  "Arabic (Tunisian)": "ar-TN", "Armenian": "hy-AM",
+  "Assamese": "as-IN", "Azerbaijani (North)": "az-AZ",
+  "Basque": "eu-ES", "Belarusian": "be-BY", "Bengali": "bn-IN",
+  "Bosnian": "bs-BA", "Bulgarian": "bg-BG", "Burmese": "my-MM",
+  "Catalan": "ca-ES", "Chinese (Simplified)": "zh-CN",
+  "Chinese (Traditional)": "zh-TW", "Croatian": "hr-HR",
+  "Czech": "cs-CZ", "Danish": "da-DK", "Dutch": "nl-NL",
+  "English": "en-US", "Estonian": "et-EE", "Filipino": "fil-PH",
+  "Finnish": "fi-FI", "French": "fr-FR", "Galician": "gl-ES",
+  "Georgian": "ka-GE", "German": "de-DE", "Greek": "el-GR",
+  "Gujarati": "gu-IN", "Haitian Creole": "ht-HT", "Hausa": "ha-NG",
+  "Hebrew": "he-IL", "Hindi": "hi-IN", "Hungarian": "hu-HU",
+  "Icelandic": "is-IS", "Igbo": "ig-NG", "Indonesian": "id-ID",
+  "Irish": "ga-IE", "Italian": "it-IT", "Japanese": "ja-JP",
+  "Javanese": "jv-ID", "Kannada": "kn-IN", "Kazakh": "kk-KZ",
+  "Khmer": "km-KH", "Kinyarwanda": "rw-RW", "Korean": "ko-KR",
+  "Kurdish (Kurmanji)": "ku-TR", "Kyrgyz": "ky-KG", "Lao": "lo-LA",
+  "Latvian": "lv-LV", "Lithuanian": "lt-LT", "Luxembourgish": "lb-LU",
+  "Macedonian": "mk-MK", "Malagasy": "mg-MG", "Malay": "ms-MY",
+  "Malayalam": "ml-IN", "Maltese": "mt-MT", "Marathi": "mr-IN",
+  "Mongolian (Cyrillic)": "mn-MN", "Nepali": "ne-NP",
+  "Norwegian (Bokmal)": "nb-NO", "Norwegian (Nynorsk)": "nn-NO",
+  "Odia": "or-IN", "Pashto (Southern)": "ps-AF", "Persian": "fa-IR",
+  "Polish": "pl-PL", "Portuguese": "pt-PT", "Punjabi (Gurmukhi)": "pa-IN",
+  "Romanian": "ro-RO", "Russian": "ru-RU", "Serbian": "sr-RS",
+  "Sinhala": "si-LK", "Slovak": "sk-SK", "Slovenian": "sl-SI",
+  "Somali": "so-SO", "Spanish": "es-ES", "Sundanese": "su-ID",
+  "Swahili": "sw-KE", "Swedish": "sv-SE", "Tagalog (Filipino)": "fil-PH",
+  "Tajik": "tg-TJ", "Tamil": "ta-IN", "Telugu": "te-IN",
+  "Thai": "th-TH", "Turkish": "tr-TR", "Turkmen": "tk-TM",
+  "Ukrainian": "uk-UA", "Urdu": "ur-PK", "Uzbek (Latin)": "uz-UZ",
+  "Vietnamese": "vi-VN", "Welsh": "cy-GB", "Wolof": "wo-SN",
+  "Xhosa": "xh-ZA", "Yoruba": "yo-NG", "Zulu": "zu-ZA",
+};
+
+export function getLocale(displayName) {
+  return LOCALE_MAP[displayName] || (displayName.includes("Arabic") ? "ar-SA" : null);
+}
+
+export function getGoogleTTSLang(displayName) {
+  const locale = getLocale(displayName) || "en";
+  if (locale === "zh-CN" || locale === "zh-TW") return locale;
+  const lang = locale.split("-")[0];
+  return lang || "en";
+}
+
+export const SPEECH_LANG_MAP = {
+  "Afrikaans": "af", "Albanian": "sq", "Amharic": "am", "Arabic (Egyptian)": "ar-EG",
+  "Arabic (Standard)": "ar-SA", "Arabic (Tunisian)": "ar-TN", "Armenian": "hy",
+  "Assamese": "as", "Azerbaijani (North)": "az", "Basque": "eu", "Belarusian": "be",
+  "Bengali": "bn", "Bosnian": "bs", "Bulgarian": "bg", "Burmese": "my",
+  "Catalan": "ca", "Chinese (Simplified)": "zh-CN", "Chinese (Traditional)": "zh-TW",
+  "Croatian": "hr", "Czech": "cs", "Danish": "da", "Dutch": "nl",
+  "English": "en-US", "Estonian": "et", "Filipino": "fil",
+  "Finnish": "fi", "French": "fr-FR", "Galician": "gl", "Georgian": "ka",
+  "German": "de-DE", "Greek": "el", "Gujarati": "gu", "Haitian Creole": "ht",
+  "Hausa": "ha", "Hebrew": "he", "Hindi": "hi", "Hungarian": "hu",
+  "Icelandic": "is", "Igbo": "ig", "Indonesian": "id", "Irish": "ga",
+  "Italian": "it-IT", "Japanese": "ja", "Javanese": "jv", "Kannada": "kn",
+  "Kazakh": "kk", "Khmer": "km", "Kinyarwanda": "rw", "Korean": "ko",
+  "Kurdish (Kurmanji)": "ku", "Kyrgyz": "ky", "Lao": "lo", "Latvian": "lv",
+  "Lithuanian": "lt", "Macedonian": "mk", "Malagasy": "mg", "Malay": "ms",
+  "Malayalam": "ml", "Maltese": "mt", "Marathi": "mr", "Mongolian (Cyrillic)": "mn",
+  "Nepali": "ne", "Norwegian (Bokmal)": "nb", "Odia": "or", "Pashto (Southern)": "ps",
+  "Persian": "fa", "Polish": "pl", "Portuguese": "pt-PT", "Punjabi (Gurmukhi)": "pa",
+  "Romanian": "ro", "Russian": "ru", "Serbian": "sr", "Sinhala": "si",
+  "Slovak": "sk", "Slovenian": "sl", "Somali": "so", "Spanish": "es-ES",
+  "Sundanese": "su", "Swahili": "sw", "Swedish": "sv", "Tajik": "tg",
+  "Tamil": "ta", "Telugu": "te", "Thai": "th", "Turkish": "tr", "Turkmen": "tk",
+  "Ukrainian": "uk", "Urdu": "ur", "Uzbek (Latin)": "uz", "Vietnamese": "vi",
+  "Welsh": "cy", "Wolof": "wo", "Xhosa": "xh", "Yoruba": "yo", "Zulu": "zu",
+};
+
+export function getSpeechLang(displayName) {
+  return SPEECH_LANG_MAP[displayName] || LOCALE_MAP[displayName] || "en-US";
+}
