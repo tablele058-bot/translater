@@ -24,14 +24,13 @@ import torch
 from pydub import AudioSegment
 
 NUM_GPUS = torch.cuda.device_count()
-DEVICE_ASR = f"cuda:{min(0, NUM_GPUS-1)}" if NUM_GPUS > 0 else "cpu"
-DEVICE_MT  = f"cuda:{min(1, NUM_GPUS-1)}" if NUM_GPUS > 0 else "cpu"
+DEVICE_MT = f"cuda:{min(1, NUM_GPUS-1)}" if NUM_GPUS > 1 else ("cuda:0" if NUM_GPUS == 1 else "cpu")
 print(f"GPUs available: {NUM_GPUS}", flush=True)
-print(f"ASR (Whisper)   → {DEVICE_ASR}", flush=True)
+print(f"ASR (Whisper)   → cuda (device_index=0)", flush=True)
 print(f"MT  (NLLB)      → {DEVICE_MT}", flush=True)
 
 print("Loading Faster-Whisper small...")
-asr_model = WhisperModel("small", device=DEVICE_ASR, compute_type="auto")
+asr_model = WhisperModel("small", device="cuda", device_index=0, compute_type="auto")
 
 print("Loading NLLB-200-Distilled 600M...")
 model_name = "facebook/nllb-200-distilled-600M"
@@ -190,8 +189,7 @@ print(f"Loaded {len(LANG_TOKEN_IDS)} language token IDs")
 
 print("Warming models...")
 _ = asr_model.transcribe(torch.zeros(16000, dtype=torch.float32).numpy(), language="en")
-warmup_device = DEVICE_MT if NUM_GPUS > 0 else "cpu"
-inputs = tokenizer("Hello.", return_tensors="pt").to(warmup_device)
+inputs = tokenizer("Hello.", return_tensors="pt").to(DEVICE_MT)
 first_code = next(iter(LANG_TOKEN_IDS.values()))
 _ = mt_model.generate(**inputs, forced_bos_token_id=first_code, max_length=8)
 print("Ready.")
@@ -243,8 +241,7 @@ def translate_text(text, target_nllb):
     tid = LANG_TOKEN_IDS.get(target_nllb)
     if tid is None:
         return f"[Unsupported language code: {target_nllb}]"
-    mt_device = DEVICE_MT if NUM_GPUS > 0 else "cpu"
-    inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=512).to(mt_device)
+    inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=512).to(DEVICE_MT)
     with torch.no_grad():
         translated = mt_model.generate(
             **inputs, forced_bos_token_id=tid, max_length=512,
