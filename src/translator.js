@@ -1,4 +1,4 @@
-const TEXT_URL = import.meta.env.VITE_URL1;
+const TEXT_URL = (import.meta.env.VITE_URL1 || "").trim();
 
 const MAX_CONCURRENT = 8;
 let inFlight = 0;
@@ -90,7 +90,7 @@ async function translate(text, src, tgt) {
   });
 }
 
-const VOICE_URL = import.meta.env.VITE_VOICE_URL;
+const VOICE_URL = (import.meta.env.VITE_VOICE_URL || "").trim();
 
 function parseVoiceResult(data) {
   if (!Array.isArray(data) || data.length < 3) return null;
