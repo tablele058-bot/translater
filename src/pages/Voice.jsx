@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const VOICE_URL = import.meta.env.VITE_VOICE_URL;
+const VOICE_URL = (import.meta.env.VITE_VOICE_URL || "").trim();
 
 export default function VoicePage({ dark, navigate }) {
   const [ready, setReady] = useState(false);
