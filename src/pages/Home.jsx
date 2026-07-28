@@ -76,7 +76,7 @@ export default function Home({ dark, setDark, user, signOut, navigate, route }) 
     try {
       const result = await doTranslate(text, sourceLanguage, targetLanguage);
       if (result?.trim()) {
-        const cleaned = String(result).replace(/<unk>\s*/g, "").replace(/\n*\[(?:Auto-)?[Dd]etected:[^\]]*\]\s*/g, "").trim();
+        const cleaned = String(result).replace(/<unk>\s*/g, "").replace(/\[Auto-detected:[^\]]*\]\s*/g, "").trim();
         setOutputText(cleaned);
         const entry = { id: Date.now(), ts: Date.now(), src: sourceLanguage, tgt: targetLanguage, input: text, output: cleaned };
         setStoredHistory(prev => { const u = [entry, ...prev].slice(0, 200); saveHistory(u); return u; });

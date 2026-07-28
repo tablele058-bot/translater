@@ -1,29 +1,6 @@
-const GROQ_KEY = import.meta.env.VITE_GROQ_API_KEY;
-const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+const TEXT_URL = import.meta.env.VITE_URL1;
 
-const TEXT_URLS = [
-  import.meta.env.VITE_URL1,
-  import.meta.env.VITE_URL2,
-  import.meta.env.VITE_URL3,
-  import.meta.env.VITE_URL4,
-].filter(Boolean);
-
-let rrIndex = 0;
-const deadUrls = new Set();
-
-function pickUrl() {
-  const alive = TEXT_URLS.filter(u => !deadUrls.has(u));
-  if (alive.length === 0) {
-    deadUrls.clear();
-    rrIndex = 0;
-    return TEXT_URLS[0];
-  }
-  const idx = rrIndex % alive.length;
-  rrIndex++;
-  return alive[idx];
-}
-
-const MAX_CONCURRENT = 16;
+const MAX_CONCURRENT = 8;
 let inFlight = 0;
 const requestQueue = [];
 let draining = false;
@@ -49,30 +26,34 @@ async function drain() {
   draining = false;
 }
 
+const FETCH_TIMEOUT = 20000;
+const RETRY_DELAY = 800;
+
+function fetchWithTimeout(url, opts = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
+  return fetch(url, { ...opts, signal: controller.signal }).finally(() => clearTimeout(timer));
+}
+
+async function fetchWithRetry(url, opts = {}, retries = 1) {
+  for (let i = 0; i <= retries; i++) {
+    try {
+      return await fetchWithTimeout(url, opts);
+    } catch (err) {
+      if (i < retries) await new Promise(r => setTimeout(r, RETRY_DELAY));
+      else throw err;
+    }
+  }
+}
+
 async function fetchJson(url, path, method = 'POST', body = null) {
-  const res = await fetch(url + path, {
+  const res = await fetchWithRetry(url + path, {
     method,
     headers: body ? { 'Content-Type': 'application/json' } : {},
     body,
-  });
+  }, 1);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
-}
-
-async function translateViaGroq(text, tgtDisplay) {
-  if (!GROQ_KEY) throw new Error("No Groq key");
-  const res = await fetch(GROQ_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${GROQ_KEY}` },
-    body: JSON.stringify({
-      model: "llama-3.3-70b-versatile",
-      messages: [{ role: "user", content: `Translate to ${tgtDisplay}. ONLY reply with the translated text:\n\n${text}` }],
-      temperature: 0.3,
-    }),
-  });
-  if (!res.ok) throw new Error(`Groq ${res.status}`);
-  const json = await res.json();
-  return json.choices?.[0]?.message?.content?.trim() || text;
 }
 
 async function translateOne(baseUrl, text, src, tgt) {
@@ -80,7 +61,7 @@ async function translateOne(baseUrl, text, src, tgt) {
   const json = await fetchJson(baseUrl, '/gradio_api/call/translate', 'POST', body);
   if (json.data) return String(json.data[0]);
   if (json.event_id) {
-    const sseRes = await fetch(baseUrl + '/gradio_api/call/translate/' + json.event_id);
+    const sseRes = await fetchWithRetry(baseUrl + '/gradio_api/call/translate/' + json.event_id, {}, 1);
     if (!sseRes.ok) throw new Error(`SSE ${sseRes.status}`);
     const raw = await sseRes.text();
     const lines = raw.split('\n').filter(l => l.startsWith('data: '));
@@ -95,16 +76,17 @@ async function translateOne(baseUrl, text, src, tgt) {
 
 async function translate(text, src, tgt) {
   return enqueue(async () => {
-    for (let attempt = 0; attempt < TEXT_URLS.length; attempt++) {
-      const baseUrl = pickUrl();
+    if (!TEXT_URL) throw new Error("Text backend not configured");
+    let lastErr;
+    for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        return await translateOne(baseUrl, text, src, tgt);
-      } catch {
-        deadUrls.add(baseUrl);
+        return await translateOne(TEXT_URL, text, src, tgt);
+      } catch (err) {
+        lastErr = err;
+        await new Promise(r => setTimeout(r, 500));
       }
     }
-    if (GROQ_KEY) return translateViaGroq(text, tgt);
-    throw new Error("All backends failed");
+    throw new Error("Backend is down. Try again later.");
   });
 }
 

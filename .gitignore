@@ -3,5 +3,16 @@ dist
 .DS_Store
 *.local
 .env
+.env.prod
+.env.vercel
 
 .vercel
+.aider*
+tmp_kernels/
+*.code-workspace
+
+pnpm-workspace.yaml
+
+# Dev scripts (tracked in git but not needed locally)
+check_url.py
+loadtest.mjs
