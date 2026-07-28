@@ -1,4 +1,6 @@
 const TEXT_URL = (import.meta.env.VITE_URL1 || "").trim();
+const GROQ_KEY = (import.meta.env.VITE_GROQ_API_KEY || "").trim();
+const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 
 const MAX_CONCURRENT = 8;
 let inFlight = 0;
@@ -74,6 +76,22 @@ async function translateOne(baseUrl, text, src, tgt) {
   throw new Error('Empty result');
 }
 
+async function translateViaGroq(text, tgtDisplay) {
+  if (!GROQ_KEY) throw new Error("No Groq key");
+  const res = await fetch(GROQ_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${GROQ_KEY}` },
+    body: JSON.stringify({
+      model: "llama-3.3-70b-versatile",
+      messages: [{ role: "user", content: `Translate to ${tgtDisplay}. ONLY reply with the translated text:\n\n${text}` }],
+      temperature: 0.3,
+    }),
+  });
+  if (!res.ok) throw new Error(`Groq ${res.status}`);
+  const json = await res.json();
+  return json.choices?.[0]?.message?.content?.trim() || text;
+}
+
 async function translate(text, src, tgt) {
   return enqueue(async () => {
     if (!TEXT_URL) throw new Error("Text backend not configured");
@@ -86,6 +104,7 @@ async function translate(text, src, tgt) {
         await new Promise(r => setTimeout(r, 500));
       }
     }
+    if (GROQ_KEY) return translateViaGroq(text, tgt);
     throw new Error("Backend is down. Try again later.");
   });
 }
